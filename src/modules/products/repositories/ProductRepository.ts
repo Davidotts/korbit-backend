@@ -4,8 +4,6 @@ import { CreateProductDTO, CreateProductRepoData } from "../interfaces/productIn
 export class ProductRepository {
 
   constructor (private prisma: PrismaClient){}
-
-
   async checkProductExistence (nombre: string, id_marca: number): Promise<Producto | null> {
     return await this.prisma.producto.findFirst({
       where: {
@@ -40,5 +38,18 @@ export class ProductRepository {
   }
 
 
+  async findLastSkuByCategoryAndBrand( id_categoria: number, id_marca:number): Promise<string|null>{
+    const rowsfound = await this.prisma.$queryRaw<{sku:string}[]>`
+
+     SELECT sku
+     FROM producto
+     WHERE id_categoria = ${id_categoria} AND id_marca=${id_marca}
+     ORDER BY CAST(SUBSTRING(sku FROM '[0-9]+$')AS INTEGER) DESC
+     LIMIT 1
+    `;
+
+    return rowsfound[0]?.sku ?? null;
+
+  }
 }
 
