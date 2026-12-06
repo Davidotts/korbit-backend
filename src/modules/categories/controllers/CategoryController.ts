@@ -2,7 +2,7 @@ import { CategoryService } from "../services/categoryServices";
 import { Request, Response } from "express";
 
 export class CategoryController {
-  constructor(private CategoryService: CategoryService) {}
+  constructor(private CategoryService: CategoryService) { }
 
   create = async (req: Request, res: Response): Promise<void> => {
     // 1. Extraemos los datos validados del body

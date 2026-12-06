@@ -8,7 +8,7 @@ export class BrandController {
   create = async (req: Request, res: Response): Promise<void> => {
     const { nombre } = req.body;
     const newBrand = await this.brandService.createBrand({ nombre });
-
+    
     res.status(201).json({
       success: true,
       message: "Marca creada exitosamente",

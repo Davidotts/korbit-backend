@@ -3,8 +3,9 @@ import { CreateProductDTO, CreateProductRepoData } from "../interfaces/productIn
 
 export class ProductRepository {
 
-  constructor (private prisma: PrismaClient){}
-  async checkProductExistence (nombre: string, id_marca: number): Promise<Producto | null> {
+  constructor(private prisma: PrismaClient) { }
+
+  async checkProductExistence(nombre: string, id_marca: number): Promise<Producto | null> {
     return await this.prisma.producto.findFirst({
       where: {
         nombre: {
@@ -16,7 +17,7 @@ export class ProductRepository {
     });
   }
 
-  async createProduct (data: CreateProductRepoData) {
+  async createProduct(data: CreateProductRepoData): Promise<Producto | null> {
     const newProduct = await this.prisma.producto.create({
       data: {
         nombre: data.nombre,
@@ -32,14 +33,14 @@ export class ProductRepository {
         stock_disponible: data.stock_disponible,
         id_usuario_registro: data.id_usuario_registro,
       },
-      include: {categoria: true, marca: true,},
+      include: { categoria: true, marca: true, },
     });
     return newProduct;
   }
 
 
-  async findLastSkuByCategoryAndBrand( id_categoria: number, id_marca:number): Promise<string|null>{
-    const rowsfound = await this.prisma.$queryRaw<{sku:string}[]>`
+  async findLastSkuByCategoryAndBrand(id_categoria: number, id_marca: number): Promise<string | null> {
+    const rowsfound = await this.prisma.$queryRaw<{ sku: string }[]>`
 
      SELECT sku
      FROM producto
