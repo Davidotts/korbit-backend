@@ -24,7 +24,7 @@ export class ProductService {
     const brand = String(id_marca).padStart(2, "0");
 
     //Finalmente se returna el formato requerido actualizado PROD-CXX-MXX-XXX
-    return `PROD-c${categorie}-m${brand}-${newSecuence}`;
+    return `PROD-C${categorie}-M${brand}-${newSecuence}`;
   }
 
   async createProduct(data: CreateProductDTO, id_usuario_registro: number): Promise<Producto | null> {

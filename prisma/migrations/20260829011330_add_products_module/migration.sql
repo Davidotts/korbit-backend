@@ -71,6 +71,8 @@ CREATE TABLE "alerta_stock" (
     CONSTRAINT "alerta_stock_pkey" PRIMARY KEY ("id_alerta")
 );
 
+
+
 -- CreateIndex
 CREATE UNIQUE INDEX "categoria_nombre_key" ON "categoria"("nombre");
 
