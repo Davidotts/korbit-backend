@@ -1,0 +1,31 @@
+meta {
+  name: Bad Request
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/products
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Laptop ThinkPad E14",
+    "descripcion": "Laptop empresarial Core i5 16GB RAM",
+    "id_categoria": 1,
+    "id_marca": 1,
+    "precio_compra": -10,
+    "precio_venta": 3200000,
+    "stock_inicial": 10,
+    "stock_minimo": 2,
+    "codigo_barras": "123456789012"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
